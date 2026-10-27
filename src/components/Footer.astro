@@ -1,0 +1,83 @@
+
+
+---
+// src/components/Footer.astro
+---
+
+<footer class="footer-sitio">
+  <div class="marcas-alianza">
+    
+    <div class="marca">
+      <div class="circulo-logo xlive-bg">X LIVE</div>
+      <span class="texto-marca">X LIVE MEDIOS</span>
+    </div>
+
+  </div>
+  
+  <p class="copyright">© 2026 México Se Pinta / Evento Organizado por X Live Medios</p>
+</footer>
+
+<style>
+  .footer-sitio {
+    background-color: #121212;
+    border-top: 1px solid #1f1f1f;
+    padding: 50px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .marcas-alianza {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* Por si en celular no caben, se bajan */
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Los circulitos coloridos */
+  .circulo-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente-textos);
+    font-weight: 900;
+    font-size: 0.55rem;
+    color: #000000;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .voller-bg { background-color: #00FFCC; } /* Cian/Verde brillante */
+  .xlive-bg { background-color: #33A1C9; } /* Azul sutil */
+
+  .texto-marca {
+    color: #FFFFFF;
+    font-family: var(--fuente-textos);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .copyright {
+    color: #666666;
+    font-family: var(--fuente-textos);
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .marcas-alianza { gap: 20px; flex-direction: column; }
+  }
+</style>

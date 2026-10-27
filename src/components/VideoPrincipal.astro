@@ -1,0 +1,82 @@
+
+---
+// src/components/VideoPrincipal.astro
+---
+
+<section class="seccion-video">
+  <div class="contenedor-texto">
+    <h2>DISCIPLINA Y <span class="texto-rojo">ARTE URBANO</span></h2>
+    <p>La energía del ring se fusiona con la fuerza de las calles. Así se vive la transformación del Gimnasio de Box bajo el puente de Aquiles Serdán.</p>
+  </div>
+
+  <div class="contenedor-video">
+    <!-- El atributo 'controls' muestra los botones de play/pausa -->
+    <!-- Reemplaza 'video-box.mp4' con el nombre exacto de tu archivo -->
+    <video 
+      controls 
+      preload="metadata" 
+      poster="/poster-video.jpg" 
+      class="video-player"
+    >
+      <source src="/compchin.mp4" type="video/mp4" />
+      Tu navegador no soporta la reproducción de videos.
+    </video>
+  </div>
+</section>
+
+<style>
+  .seccion-video {
+    background-color: #050505; /* Fondo muy oscuro para dar continuidad al Hero */
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 2px dashed #1a1a1a;
+  }
+
+  .contenedor-texto {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 900;
+  }
+
+  .texto-rojo {
+    color: #d32f2f;
+  }
+
+  p {
+    color: #aaaaaa;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  /* Marco del video con estética "ruda" */
+  .contenedor-video {
+    max-width: 900px; /* Evita que el video sea gigantesco en monitores grandes */
+    margin: 0 auto;
+    border: 3px solid #1a1a1a;
+    border-radius: 4px; /* Bordes ligeramente cuadrados para un toque más duro */
+    overflow: hidden;
+    /* Un ligero resplandor rojo que combina con el Hero */
+    box-shadow: 0 10px 40px rgba(211, 47, 47, 0.15); 
+    background-color: #000;
+  }
+
+  .video-player {
+    width: 100%;
+    height: auto;
+    display: block; /* Elimina márgenes fantasma debajo del video */
+  }
+
+  /* Ajustes para celulares */
+  @media (max-width: 600px) {
+    h2 { font-size: 1.8rem; }
+    .seccion-video { padding: 50px 15px; }
+  }
+</style>

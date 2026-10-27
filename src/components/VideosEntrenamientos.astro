@@ -1,0 +1,131 @@
+
+---
+// src/components/VideosEntrenamiento.astro
+
+// Aquí puedes agregar todos los videos que tengas.
+// Solo necesitas cambiar el nombre del archivo y el título.
+const videos = [
+  { src: '/entrenamiento1.mp4', titulo: 'Trabajo de Costal' },
+  { src: '/entrenamiento2.mp4', titulo: 'Técnica y Sparring' },
+  { src: '/entrenamiento3.mp4', titulo: 'Acondicionamiento Físico' }
+];
+---
+
+<section class="seccion-entrenamientos">
+  <div class="contenedor">
+    <h2>PREPARACIÓN <span class="texto-rojo">EN EL RING</span></h2>
+    <p>La disciplina y el sudor que forjan a los verdaderos campeones chintololos.</p>
+
+    <div class="grid-videos">
+      {videos.map((video) => (
+        <div class="tarjeta-video">
+          <div class="envoltorio-video">
+            <video 
+              controls 
+              preload="metadata" 
+              class="reproductor"
+            >
+              <source src={video.src} type="video/mp4" />
+              Tu navegador no soporta HTML5 video.
+            </video>
+          </div>
+          <div class="info-video">
+            <h3>{video.titulo}</h3>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .seccion-entrenamientos {
+    background-color: #000000;
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 2px dashed #1a1a1a;
+  }
+
+  .contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 900;
+  }
+
+  .texto-rojo {
+    color: #d32f2f;
+  }
+
+  p {
+    color: #aaaaaa;
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+  }
+
+  /* Cuadrícula responsiva */
+  .grid-videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .tarjeta-video {
+    background-color: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+
+  .tarjeta-video:hover {
+    transform: translateY(-5px);
+    border-color: #d32f2f;
+    box-shadow: 0 8px 25px rgba(211, 47, 47, 0.2);
+  }
+
+  .envoltorio-video {
+    width: 100%;
+    /* Mantiene una proporción estándar para que no se deformen */
+    aspect-ratio: 16 / 9; 
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reproductor {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .info-video {
+    padding: 20px;
+    text-align: left;
+    border-top: 2px solid #1a1a1a;
+  }
+
+  .info-video h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* Ajustes para celulares */
+  @media (max-width: 600px) {
+    h2 { font-size: 2rem; }
+    .grid-videos { gap: 20px; }
+  }
+</style>

@@ -1,0 +1,149 @@
+
+---
+// Agrega aquí todas las fotos que quieras, no importa si son 10, 15 o 20
+const fotosAvances = [
+  "/bardab1.jfif", "/bardab2.jfif", "/bardab3.jfif", "/bardab4.jfif",
+  "/bardab5.jfif", "/bardab6.jfif", "/bardab7.jfif", "/bardab8.jfif",
+  "/bardab9.jfif", "/bardab10.jfif", "/bardab11.jfif", "/bardab12.jfif",
+  "/bardab13.jfif", "/bardab14.jfif", "/bardab15.jfif", "/bardab16.jfif",
+  "/bardab17.jfif", "/bardab18.jfif", "/bardab19.jfif", "/bardab20.jfif",
+  "/bardab21.jfif", "/bardab22.jfif", "/bardab23.jfif", "/bardab24.jfif"
+];
+
+// Definimos cuántas fotos queremos mostrar al inicio
+const fotosIniciales = 8;
+---
+
+<section class="avances-contenedor" id="avances">
+  <div class="encabezado-avances">
+    <h2 class="titulo-seccion">Avances en Vivo 📸</h2>
+    <p class="subtitulo">¡El lienzo está listo! Las bardas ya están preparadas con la base blanca para recibir el talento de los artistas.</p>
+  </div>
+
+  <div class="galeria-grid">
+    {fotosAvances.map((foto, index) => (
+      <div class={`caja-foto ${index >= fotosIniciales ? 'foto-oculta' : ''}`}>
+        <img src={foto} alt={`Avance de barda ${index + 1}`} class="imagen-avance" loading="lazy" />
+      </div>
+    ))}
+  </div>
+
+  {fotosAvances.length > fotosIniciales && (
+    <div class="contenedor-boton">
+      <button id="btn-ver-mas" class="btn-aesthetic">Ver más fotos</button>
+    </div>
+  )}
+</section>
+
+<style>
+  .avances-contenedor {
+    padding: 60px 20px;
+    background-color: transparent;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .encabezado-avances {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .titulo-seccion {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .subtitulo {
+    color: #cccccc;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  /* La clase que oculta las fotos extra al cargar la página */
+  .foto-oculta {
+    display: none;
+  }
+
+  /* Cuando JS quite la clase 'foto-oculta' y ponga 'foto-visible', aparecerán suavemente */
+  .foto-visible {
+    display: block;
+    animation: aparecer 0.6s ease forwards;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .caja-foto {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  }
+
+  .imagen-avance {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease, transform 0.4s ease;
+  }
+
+  .caja-foto:hover .imagen-avance {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+
+  /* Estilos del botón para que encaje perfecto con Black Magic */
+  .contenedor-boton {
+    text-align: center;
+  }
+
+  .btn-aesthetic {
+    background-color: transparent;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-aesthetic:hover {
+    background-color: #ffd700;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  }
+</style>
+
+<script>
+  // Lógica de JavaScript para hacer funcionar el botón
+  const botonVerMas = document.getElementById('btn-ver-mas');
+  const fotosOcultas = document.querySelectorAll('.foto-oculta');
+
+  if (botonVerMas) {
+    botonVerMas.addEventListener('click', () => {
+      fotosOcultas.forEach((foto) => {
+        foto.classList.remove('foto-oculta');
+        foto.classList.add('foto-visible');
+      });
+      // Escondemos el botón después de revelar todas las fotos
+      botonVerMas.style.display = 'none';
+    });
+  }
+</script>

@@ -1,0 +1,137 @@
+
+
+---
+// Aquí usamos la programación funcional: Creamos nuestra "base de datos" del calendario
+const cronograma = [
+  {
+    dia: "Jueves 4 y Viernes 5",
+    fecha: "Junio 2026",
+    actividad: "Preparación de bardas",
+    detalles: "Aplicación de pintura de base blanca."
+  },
+  {
+    dia: "Sábado 6",
+    fecha: "Junio 2026",
+    actividad: "Competencia de murales",
+    detalles: "Participación de los 19 grafiteros."
+  },
+  {
+    dia: "Domingo 7",
+    fecha: "Junio 2026",
+    actividad: "Evaluación y Cierre",
+    detalles: "Finalización de murales y jornada de evaluación."
+  }
+];
+---
+
+<section class="calendario-contenedor" id="calendario">
+  <h2 class="titulo-seccion">Calendario del Evento</h2>
+  
+  <div class="tarjetas-grid">
+    {/* Aquí usamos el .map() para iterar sobre nuestros datos sin repetir código HTML */}
+    {cronograma.map((item) => (
+      <div class="tarjeta-dia">
+        <div class="caja-fecha">
+          <h3>{item.dia}</h3>
+          <p>{item.fecha}</p>
+        </div>
+        <div class="caja-info">
+          <h4>{item.actividad}</h4>
+          <p>{item.detalles}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .calendario-contenedor {
+    padding: 60px 20px;
+    background-color: transparent; /* Fondo transparente para heredar el negro de tu página, o usa #000000 */
+  }
+  
+  .titulo-seccion {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #ffffff; /* Título en blanco */
+  }
+
+  .tarjetas-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .tarjeta-dia {
+    display: flex;
+    background-color: #1a1a1a; /* Gris oscuro para la tarjeta */
+    border: 1px solid #333; /* Borde sutil para darle elegancia */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    overflow: hidden;
+  }
+
+  .caja-fecha {
+    background-color: #0a0a0a; /* Un negro casi puro para contraste en la fecha */
+    color: white;
+    padding: 20px;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-right: 2px solid #ffd700; /* Línea dorada divisoria para darle estilo */
+  }
+
+  .caja-fecha h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  .caja-fecha p {
+    margin: 5px 0 0 0;
+    font-weight: bold;
+    color: #ffd700; /* El toque dorado */
+  }
+
+  .caja-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .caja-info h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.4rem;
+    color: #ffffff; /* Títulos de actividad en blanco */
+  }
+
+  .caja-info p {
+    margin: 0;
+    color: #cccccc; /* Textos descriptivos en gris claro para que no cansen la vista */
+    font-size: 1.1rem;
+  }
+
+  /* Responsivo para celulares */
+  @media (max-width: 600px) {
+    .tarjeta-dia {
+      flex-direction: column; 
+    }
+    .caja-fecha {
+      min-width: 100%;
+      padding: 15px;
+      border-right: none;
+      border-bottom: 2px solid #ffd700; /* La línea divisoria pasa abajo en celular */
+    }
+    .caja-info {
+      padding: 20px;
+      text-align: center;
+    }
+  }
+</style>

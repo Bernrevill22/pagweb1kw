@@ -1,0 +1,134 @@
+
+
+---
+// src/components/ComoFunciona.astro
+
+// Creamos un arreglo con los datos exactos de tu Figma
+const pasos = [
+  {
+    numero: "01",
+    titulo: "Trae tu diseño",
+    descripcion: "Prepara tu propuesta con temática de los Mundiales en México. Muestra tu creatividad y pasión por el fútbol.",
+    claseColor: "verde" // Para el texto y el borde
+  },
+  {
+    numero: "02",
+    titulo: "Pinta tu Barda",
+    descripcion: "3 bardas disponibles: Frente de la escuela, Calle José Martí y Av. Patriotismo. Cada artista tendrá su espacio para crear.",
+    claseColor: "cian"
+  },
+  {
+    numero: "03",
+    titulo: "Gana Premios",
+    descripcion: "Reconocimiento y premios exclusivos para los mejores trabajos.",
+    claseColor: "blanco"
+  }
+];
+---
+
+<section class="como-funciona" id="como-funciona">
+  <div class="contenedor-principal">
+    <h2 class="titulo-seccion">CÓMO FUNCIONA LA CONVOCATORIA</h2>
+    
+    <div class="grid-pasos">
+      {pasos.map(paso => (
+        // Asignamos una clase dinámica para el color del borde
+        <div class={`tarjeta-paso borde-${paso.claseColor}`}>
+          <span class={`numero texto-${paso.claseColor}`}>{paso.numero}</span>
+          <h3>{paso.titulo}</h3>
+          <p>{paso.descripcion}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .como-funciona {
+    background-color: var(--color-fondo);
+    padding: 80px 20px;
+    color: var(--color-texto);
+  }
+
+  .contenedor-principal {
+    max-width: 1100px; /* Un poco más ancho para que quepan bien las 3 columnas */
+    margin: 0 auto;
+  }
+
+  .titulo-seccion {
+    font-family: var(--fuente-titulos); /* Usamos Bebas Neue para este título como en tu diseño */
+    font-size: 2.2rem;
+    font-weight: normal; /* Bebas ya es gruesa por defecto */
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  /* La cuadrícula mágica: 3 columnas en PC, se adapta sola en celulares */
+  .grid-pasos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+
+  /* El diseño de las tarjetas oscuras */
+  .tarjeta-paso {
+    background-color: #161616; /* Gris muy oscuro, casi negro */
+    border-radius: 12px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Separación interna entre el número, título y texto */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Efecto interactivo al pasar el mouse */
+  .tarjeta-paso:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Clases dinámicas para los bordes */
+  .borde-verde { border: 1px solid rgba(57, 255, 20, 0.3); }
+  .borde-cian { border: 1px solid rgba(0, 224, 240, 0.3); }
+  .borde-blanco { border: 1px solid rgba(255, 255, 255, 0.1); }
+
+  /* El diseño de los números gigantes */
+  .numero {
+    font-family: var(--fuente-titulos); /* Bebas Neue para los números */
+    font-size: 4.5rem;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  /* Clases dinámicas para los colores de los números */
+  .texto-verde { color: var(--color-verde-voller); }
+  .texto-cian { color: #00E0F0; }
+  .texto-blanco { color: #FFFFFF; }
+
+  /* Títulos y párrafos de las tarjetas */
+  .tarjeta-paso h3 {
+    font-family: var(--fuente-textos);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .tarjeta-paso p {
+    font-family: var(--fuente-textos);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #cccccc; /* Un gris un poco más claro para facilitar la lectura */
+    margin: 0;
+  }
+
+  /* Ajustes para celulares */
+  @media (max-width: 768px) {
+    .titulo-seccion {
+      font-size: 1.8rem;
+    }
+    .tarjeta-paso {
+      padding: 30px 20px;
+    }
+  }
+</style>

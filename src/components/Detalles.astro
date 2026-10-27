@@ -1,0 +1,173 @@
+
+
+---
+// src/components/Detalles.astro
+
+// Definimos los íconos SVG en línea para que sean rápidos y editables.
+// Son estilos de línea fina (outline) como en tu Figma.
+const iconos = {
+  ubicacion: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  fecha: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>`,
+  participantes: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="19" cy="4" r="3"/></svg>`
+};
+
+// Estructura de datos para las tarjetas, igual al Figma.
+const detalles = [
+  {
+    iconKey: 'ubicacion',
+    titulo: 'Ubicación',
+    // Usamos un array para las líneas de descripción para manejar el salto de línea de la dirección.
+    descripcion: ['Escuela Primaria Dr. José Eleuterio González', 'Av. José Martí 129, Escandón I Secc, Miguel Hidalgo, CDMX'],
+    claseColor: 'verde' // Para aplicar el color verde de Voller al ícono
+  },
+  {
+    iconKey: 'fecha',
+    titulo: 'Fecha',
+    descripcion: ['6 y 7 de Junio'],
+    claseColor: 'cian' // Color cian para la fecha
+  },
+  {
+    iconKey: 'participantes',
+    titulo: 'Participantes',
+    descripcion: ['Máximo 15 artistas seleccionados'],
+    claseColor: 'blanco' // Gris/Blanco para participantes
+  }
+];
+---
+
+<section class="detalles-clave" id="detalles">
+  <div class="contenedor-principal">
+    <h2 class="titulo-seccion">DETALLES CLAVE</h2>
+    
+    <div class="lista-detalles">
+      {detalles.map(detalle => (
+        <div class="tarjeta-detalle">
+          <div class={`contenedor-icono ${detalle.claseColor}`}>
+            <Fragment set:html={iconos[detalle.iconKey as keyof typeof iconos]} />
+          </div>
+          
+          <div class="contenedor-texto">
+            <h3>{detalle.titulo}</h3>
+            {detalle.descripcion.map(linea => (
+              <p>{linea}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .detalles-clave {
+    background-color: var(--color-fondo); /* Fondo oscuro general (#121212) */
+    padding: 80px 20px;
+    color: var(--color-texto); /* Texto blanco general */
+  }
+
+  .contenedor-principal {
+    max-width: 800px; /* Ancho máximo para mantener las tarjetas centradas y legibles */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el título y la lista */
+  }
+
+  .titulo-seccion {
+    font-family: var(--fuente-textos); /* Usamos la fuente limpia (Montserrat) */
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+  }
+
+  /* Contenedor de la lista apilada verticalmente */
+  .lista-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Espaciado estrecho entre tarjetas como en Figma */
+    width: 100%;
+    align-items: center; /* Centra las tarjetas horizontalmente en la lista */
+  }
+
+  /* Estilo base de la tarjeta (fondo oscuro, bordes redondeados) */
+  .tarjeta-detalle {
+    background-color: #121212; /* Un gris muy oscuro para la tarjeta */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Borde casi invisible */
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 600px; /* Ancho máximo individual de la tarjeta */
+    display: flex; /* Flexbox horizontal: ícono a la izquierda, texto a la derecha */
+    align-items: flex-start; /* Alinea el ícono al tope del texto */
+    gap: 20px; /* Espacio entre ícono y texto */
+    transition: border-color 0.3s ease;
+  }
+
+  /* Efecto hover sutil */
+  .tarjeta-detalle:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Contenedor del ícono (rectángulo oscuro interior) */
+  .contenedor-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px; /* Evita que se encoja */
+    background-color: rgba(255, 255, 255, 0.05); /* Rectángulo ligeramente más oscuro */
+    border-radius: 10px;
+  }
+
+  /* Colores específicos para los íconos SVG basados en las clases */
+  .contenedor-icono.verde {
+    color: var(--color-verde-voller); /* #39FF14 */
+  }
+  .contenedor-icono.cian {
+    color: #00E0F0; /* Cian brillante */
+  }
+  .contenedor-icono.blanco {
+    color: rgba(255, 255, 255, 0.7); /* Gris claro/blanco sutil */
+  }
+
+  /* Ajuste del tamaño del SVG inline */
+  .contenedor-icono :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Contenedor de texto a la derecha */
+  .contenedor-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px; /* Interlineado muy cerrado como en Figma */
+  }
+
+  .contenedor-texto h3 {
+    font-family: var(--fuente-textos);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .contenedor-texto p {
+    font-family: var(--fuente-textos);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* Estilo específico para la dirección (segunda línea de descripción) */
+  .contenedor-texto p:nth-of-type(2) {
+    font-size: 0.85rem;
+    opacity: 0.8; /* Ligeramente más tenue para dar jerarquía */
+  }
+</style>

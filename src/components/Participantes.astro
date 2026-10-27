@@ -1,0 +1,103 @@
+
+
+---
+// Nuestro arreglo con la lista oficial de artistas
+const artistas = [
+  "Graun", "Newro", "Gema", "Corina", "Dack", "Zuent", 
+  "Yuka", "Funny", "Higer", "Cora", "Sweet", "Drama y spice", "Doits"
+];
+---
+
+<section class="participantes-contenedor" id="participantes">
+  
+  {/* Caja destacada para el agradecimiento */}
+  <div class="agradecimiento-caja">
+    <h3>🌟 Agradecimiento Especial</h3>
+    <p>Un agradecimiento en especial a la señorita <strong>Drama (Aibet Quino)</strong> por el invaluable apoyo con la gestión de los grafiteros.</p>
+  </div>
+
+  <h2 class="titulo-seccion">Artistas Confirmados</h2>
+  <p class="subtitulo">Entre los talentos que darán vida a las bardas de la escuela están:</p>
+  
+  <div class="artistas-grid">
+    {/* Iteramos la lista para crear las "etiquetas" de los artistas */}
+    {artistas.map((artista) => (
+      <span class="artista-tag">{artista}</span>
+    ))}
+  </div>
+
+</section>
+
+<style>
+  .participantes-contenedor {
+    padding: 60px 20px;
+    background-color: transparent;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Estilos para que el agradecimiento resalte de forma elegante */
+  .agradecimiento-caja {
+    background-color: #1a1a1a;
+    border-left: 4px solid #ffd700; /* Línea dorada para destacar */
+    padding: 20px 30px;
+    border-radius: 8px;
+    margin-bottom: 60px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    text-align: left;
+  }
+
+  .agradecimiento-caja h3 {
+    color: #ffd700;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+
+  .agradecimiento-caja p {
+    color: #e0e0e0;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .titulo-seccion {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .subtitulo {
+    color: #cccccc;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+  }
+
+  .artistas-grid {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los nombres salten a la siguiente línea si no caben */
+    justify-content: center;
+    gap: 15px;
+  }
+
+  /* Estilo de etiqueta (pill) para cada artista */
+  .artista-tag {
+    background-color: #222;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid #444;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease; /* Efecto suave al pasar el mouse */
+  }
+
+  /* Efecto visual al poner el cursor sobre el nombre */
+  .artista-tag:hover {
+    background-color: #ffd700;
+    color: #000;
+    border-color: #ffd700;
+    transform: translateY(-3px);
+  }
+</style>

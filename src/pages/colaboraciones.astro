@@ -1,0 +1,139 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+// Agrega aquí todos tus colaboradores. Solo necesitas su nombre, descripción y la ruta de su imagen.
+const colaboraciones = [
+  {
+    nombre: 'MADE X LA CALLE FOR X LIVE MEDIOS',
+    descripcion: '',
+    imagen: '/COLAB1.jfif'
+  },
+  {
+    nombre: 'ACUARIO',
+    descripcion: 'Marca de pintura en aerosol oficial para las intervenciones.',
+    imagen: '/LOGacua.jfif'
+  }
+];
+---
+
+<Layout title="Nuestras Colaboraciones">
+  <main class="contenedor-principal">
+    <header class="encabezado">
+      <h1 class="titulo-urbano">NUESTRAS COLABORACIONES</h1>
+    </header>
+
+    <div class="grid-colaboraciones">
+      {colaboraciones.map((colab) => (
+        <div class="tarjeta-urbana">
+          <div class="imagen-fondo" style={`background-image: url('${colab.imagen}');`}>
+            <div class="filtro-oscuro"></div>
+          </div>
+          
+          <div class="info-texto">
+            <h2>{colab.nombre}</h2>
+            <p>{colab.descripcion}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor-principal {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .encabezado {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .titulo-urbano {
+    font-size: 3.5rem;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 900;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+  }
+
+  .grid-colaboraciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+  }
+
+  /* Diseño de la tarjeta urbana */
+  .tarjeta-urbana {
+    background-color: #0a0a0a;
+    border-radius: 4px; /* Bordes más cuadrados para un look más agresivo */
+    overflow: hidden;
+    border: 2px solid #1a1a1a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+  }
+
+  .tarjeta-urbana:hover {
+    transform: translateY(-8px);
+    border-color: #d32f2f; /* Borde rojo al estilo boxeo */
+  }
+
+  .imagen-fondo {
+    width: 100%;
+    height: 280px; /* Un poco más alta para lucir la foto */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    filter: grayscale(80%); /* Efecto callejero por defecto */
+    transition: filter 0.5s ease;
+  }
+
+  .tarjeta-urbana:hover .imagen-fondo {
+    filter: grayscale(0%); /* Recobra el color al pasar el mouse */
+  }
+
+  .filtro-oscuro {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.9));
+  }
+
+  .info-texto {
+    padding: 25px;
+    position: relative;
+    background-color: #0a0a0a;
+    margin-top: -10px; /* Superpone el texto un poco sobre la imagen */
+  }
+
+  .info-texto h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+
+  .tarjeta-urbana:hover .info-texto h2 {
+    color: #d32f2f;
+  }
+
+  .info-texto p {
+    color: #aaaaaa;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .titulo-urbano {
+      font-size: 2.2rem;
+    }
+  }
+</style>

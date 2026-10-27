@@ -1,0 +1,159 @@
+
+
+
+---
+// src/components/Premios.astro
+
+// Datos simulados para las imágenes, ya que son locales.
+// Cuando tengas tus fotos reales, las pondrás en la carpeta 'public' y cambiarás estas rutas.
+const imagenesMurales = [
+  "/muralma.jpg",    // Top Izquierda (A Partir del Alma)
+  "/2fmuralf.jpg",   // Top Centro (La Rabia...)
+  "/quetzal2.jpg", // Top Derecha (Rostros Rojos)
+  "/1fmural.jpg"  // Bottom (Collage Multicolor)
+];
+const imagenSudadera = "/sudadera2.jpg"; // Middle Wide (Sudadera Rosa)
+---
+
+<section class="inspiracion-premios" id="premios">
+  <div class="contenedor-principal">
+    <h2 class="titulo-seccion">INSPIRACIÓN Y PREMIOS</h2>
+    
+    <div class="grid-contenido">
+      <div class="tarjeta-mural">
+        <img src={imagenesMurales[0]} alt="Mural: A Partir del Alma" />
+      </div>
+      <div class="tarjeta-mural">
+        <img src={imagenesMurales[1]} alt="Mural: La Rabia Está Niche" />
+      </div>
+      <div class="tarjeta-mural">
+        <img src={imagenesMurales[2]} alt="Mural: Rostros en Rojo" />
+      </div>
+
+      <div class="tarjeta-premios sudadera-grid">
+        <img src={imagenSudadera} alt="Sudadera Exclusiva para Ganadores" />
+        <div class="info-sudadera">
+          <p class="desc-principal">Sudadera <span class="resalte-verde">"Graffiti Original"</span> exclusiva para ganadores</p>
+          <p class="desc-secundaria">GRAFFITI ORIGINAL HECHO EN MÉXICO</p>
+        </div>
+      </div>
+
+      <div class="tarjeta-premios collage-grid">
+        <img src={imagenesMurales[3]} alt="Collage Mural Multicolor" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inspiracion-premios {
+    background-color: var(--color-fondo);
+    padding: 80px 20px;
+    color: var(--color-texto);
+  }
+
+  .contenedor-principal {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .titulo-seccion {
+    font-family: var(--fuente-titulos);
+    font-size: 2.2rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #FFFFFF;
+  }
+
+  /* La rejilla mágica de 3 columnas */
+  .grid-contenido {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 16px; /* Espaciado estrecho como en Figma */
+    width: 100%;
+  }
+
+  /* Estilo base para todas las imágenes con bordes redondeados */
+  .tarjeta-mural,
+  .tarjeta-premios {
+    background-color: #121212;
+    border-radius: 16px; /* Bordes muy suaves como en Figma */
+    overflow: hidden; /* Corta la imagen para que siga el borde redondeado */
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .tarjeta-mural:hover,
+  .tarjeta-premios:hover {
+    transform: translateY(-3px);
+  }
+
+  .grid-contenido img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mantiene la proporción de la foto */
+    display: block;
+  }
+
+  /* Reglas específicas para que la sudadera y el collage ocupen todo el ancho (3 columnas) */
+  .sudadera-grid,
+  .collage-grid {
+    grid-column: span 3;
+  }
+
+  /* Ajuste de altura para que la sudadera y collage no sean excesivamente altos */
+  .sudadera-grid img { height: 280px; }
+  .collage-grid img { height: 220px; }
+
+  /* --- TEXTO SUPERPUESTO DE LA SUDADERA (CLAVE UX/UI) --- */
+  .info-sudadera {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    max-width: 80%;
+    z-index: 2;
+  }
+
+  .info-sudadera p {
+    margin: 0;
+    font-family: var(--fuente-textos);
+    line-height: 1.4;
+  }
+
+  /* Texto principal verde (#39FF14) */
+  .desc-principal {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  /* Texto gris (#999999) */
+  .desc-secundaria {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #999999;
+    margin-top: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Ajuste para el texto verde entre comillas */
+  .resalte-verde {
+    color: var(--color-verde-voller); /* #39FF14 */
+  }
+
+  /* Ajustes para celulares */
+  @media (max-width: 768px) {
+    .titulo-seccion { font-size: 1.8rem; }
+    .grid-contenido { grid-template-columns: 1fr; gap: 12px; }
+    .sudadera-grid, .collage-grid { grid-column: span 1; }
+    .info-sudadera { bottom: 16px; left: 16px; max-width: 90%; }
+    .desc-principal { font-size: 1rem; }
+    .desc-secundaria { font-size: 0.75rem; }
+  }
+</style>

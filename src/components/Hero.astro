@@ -1,0 +1,172 @@
+
+
+
+---
+// src/components/Hero.astro
+---
+
+<section class="hero">
+  <!-- Capa oscura con degradado radial (más oscuro en las orillas, más claro en el centro) -->
+  <div class="overlay"></div>
+  
+  <div class="contenido">
+    <!-- Títulos apilados sin espacio -->
+    <div class="titulos">
+      <h1 class="blanco">COMUNIDAD</h1>
+      <h1 class="verde">ARTE Y</h1>
+      <h1 class="blanco">DIFUSIÓN</h1>
+      <h1 class="verde">2026</h1>
+    </div>
+    
+    <!-- Textos secundarios más ligeros -->
+    <div class="textos">
+      <p>México se pinta</p>
+      <p>6 y 7 de Junio</p>
+    </div>
+    
+    <!-- Botón verde cuadrado con dos líneas de texto -->
+    <a href="https://wa.me/525535660861?text=Hola,%20quiero%20inscribirme%20a%20la%20expo%20graffiti" class="btn-cta" target="_blank">
+      <span class="btn-main">INSCRIBETE AHORA</span>
+      <span class="btn-sub">(Solo 15 cupos)</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    /* Imagen temporal, aquí pondrás tu imagen real de la barda desde Figma */
+    background-image: url('/fbardo.jpg'); 
+    background-size: cover;
+    background-position: center;
+    overflow: hidden; /* Evita que los círculos se desborden de la pantalla */
+  }
+  
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Un gradiente que simula el sombreado de tu diseño */
+    background: radial-gradient(circle, rgba(18,18,18,0.5) 0%, rgba(18,18,18,0.85) 100%);
+    z-index: 1;
+  }
+
+  /* --- CÍRCULOS SUPERIORES --- */
+  .top-orbs {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 120px; /* Separación entre los círculos */
+    z-index: 2;
+  }
+
+  .orb {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: black;
+    font-weight: bold;
+    font-family: var(--fuente-textos);
+  }
+
+  .cyan {
+    background: linear-gradient(135deg, #00FFCC, #00FF66); /* Degradado brillante */
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+  }
+
+  .yellow {
+    background: linear-gradient(135deg, #FFD700, #FF8C00); /* Degradado naranja/amarillo */
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  }
+
+  /* --- CONTENIDO CENTRAL --- */
+  .contenido {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px; 
+  }
+
+  .titulos h1 {
+    font-size: 6rem; /* Letras enormes */
+    line-height: 0.85; /* Esto es clave: junta las palabras verticalmente como en tu diseño */
+    margin: 0;
+    text-shadow: 0px 4px 20px rgba(0,0,0,0.8); /* Sombra para separar de la barda */
+  }
+
+  .blanco { 
+    color: var(--color-texto); 
+  }
+  
+  .verde { 
+    color: var(--color-verde-voller); 
+  }
+
+  .textos {
+    margin-top: -5px; /* Acerca los textos pequeños al título 2026 */
+  }
+
+  .textos p {
+    font-size: 1.1rem;
+    margin: 2px 0;
+    font-family: var(--fuente-textos);
+    font-weight: 400;
+  }
+
+  /* --- BOTÓN EXACTO AL FIGMA --- */
+  .btn-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-verde-voller);
+    color: #000;
+    text-decoration: none;
+    padding: 12px 40px; /* Rectángulo perfecto */
+    border-radius: 6px; /* Ligeramente curveado de las esquinas */
+    margin-top: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-main {
+    font-family: var(--fuente-textos);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .btn-sub {
+    font-family: var(--fuente-textos);
+    font-weight: 700;
+    font-size: 0.65rem;
+    margin-top: 2px;
+  }
+
+  .btn-cta:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.4);
+  }
+
+  /* Modo Móvil */
+  @media (max-width: 600px) {
+    .titulos h1 { font-size: 4rem; }
+    .top-orbs { gap: 80px; top: 20px; }
+  }
+</style>

@@ -1,17 +1,192 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Portafolio de Eventos | Inicio">
+  <main class="catalogo-contenedor">
+    <header class="encabezado-catalogo">
+      <h1 class="titulo-principal">Nuestros Proyectos</h1>
+      <p class="subtitulo">Explora los eventos que hemos transformado en experiencias digitales inolvidables.</p>
+    </header>
+
+    <div class="grid-eventos">
+      
+      {/* TARJETA 1: BLACK MAGIC */}
+      <a href="/black-magic" class="tarjeta-evento">
+        <div class="imagen-evento bg-black-magic">
+          <div class="capa-oscura"></div>
+        </div>
+        <div class="info-evento">
+          <span class="etiqueta-estado finalizado">Terminado</span>
+          <h2>COMUNIDAD ARTE Y DIFUSIÓN⚡</h2>
+          <p>Murales Escolares - México se pinta. Una transformación de arte urbano.</p>
+          <span class="btn-ver">Ver Proyecto &rarr;</span>
+        </div>
+      </a>
+
+      {/* TARJETA 2: EL NUEVO EVENTO */}
+      <a href="/campeon-chintolo" class="tarjeta-evento">
+        <div class="imagen-evento bg-nuevo">
+          <div class="capa-oscura"></div>
+        </div>
+        <div class="info-evento">
+          <span class="etiqueta-estado finalizado">Terminado</span>
+          <h2>CHINTOLOLO 2026⚡</h2>
+          <p>Evento de boxeo.</p>
+          <span class="btn-ver">Explorar &rarr;</span>
+        </div>
+      </a>
+
+      {/* TARJETA 3: COLABORACIONES*/}
+      <a href="/colaboraciones" class="tarjeta-evento">
+        <div class="imagen-evento bg-black-magic">
+          <div class="capa-oscura"></div>
+        </div>
+        <div class="info-evento">
+          <span class="etiqueta-estado activo">Explorar</span>
+          <h2>COLABORACIONES⚡</h2>
+          <p></p>
+          <span class="btn-ver">Explorar &rarr;</span>
+        </div>
+      </a>
+
+
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .catalogo-contenedor {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .encabezado-catalogo {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .titulo-principal {
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .subtitulo {
+    color: #aaaaaa;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .grid-eventos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+  }
+
+  /* Estilos de las tarjetas (Enlaces convertidos en bloques) */
+  .tarjeta-evento {
+    display: block;
+    background-color: #111111;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none; /* Quita el subrayado del link */
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+  }
+
+  .tarjeta-evento:hover {
+    transform: translateY(-10px);
+    border-color: #ffd700;
+  }
+
+  /* Zona de la imagen de portada */
+  .imagen-evento {
+    width: 100%;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  /* Asigna imágenes reales a tus portadas desde tu carpeta public */
+  .bg-black-magic {
+    background-image: url('/1cad.png'); /* Usa una foto chida que ya tengas */
+  }
+
+  .bg-nuevo {
+    background-image: url('/2box.png'); /* Imagen temporal */
+    background-color: #222;
+  }
+
+  .capa-oscura {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    transition: background-color 0.4s ease;
+  }
+
+  .tarjeta-evento:hover .capa-oscura {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Zona del texto */
+  .info-evento {
+    padding: 30px;
+    position: relative;
+  }
+
+  .etiqueta-estado {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .finalizado {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+  }
+
+  .activo {
+    background-color: #ffd700;
+    color: #000;
+  }
+
+  .info-evento h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+    transition: color 0.3s ease;
+  }
+
+  .tarjeta-evento:hover .info-evento h2 {
+    color: #ffd700;
+  }
+
+  .info-evento p {
+    color: #cccccc;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+  }
+
+  .btn-ver {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+</style>

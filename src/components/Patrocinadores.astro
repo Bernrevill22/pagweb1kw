@@ -1,0 +1,122 @@
+
+
+---
+// src/components/Patrocinadores.astro
+
+// 1. Aquí configuras tus imágenes. 
+// Guarda tus logos reales en la carpeta "public" y pon su ruta aquí (ej. '/logo-voller.png').
+// Por ahora puse enlaces temporales para que veas el efecto funcionando.
+const logos = [
+  "/xlive1.jpeg",
+  "/sembradora.jpeg",
+  "/waxero.jpeg",
+  "/Amh.jpg",
+  "/360l.jpeg",
+  "/madec.jpeg",
+  "/amigadatecuenta.png",
+  "/EPR.jpeg",
+  "/NHS.jpeg",
+  "/RYC.jpeg",
+  "/LogoAquarium.jpg"
+];
+
+// 2. Astro duplica automáticamente la lista para crear la ilusión óptica del scroll infinito
+const logosDuplicados = [...logos, ...logos];
+---
+
+<section class="patrocinadores">
+  <h2>Marcas Aliadas</h2>
+  
+  <div class="carrusel-contenedor">
+    <!-- Una máscara de desvanecimiento en los bordes para que los logos aparezcan/desaparezcan suavemente -->
+    <div class="cinta-movil">
+      {logosDuplicados.map((logo) => (
+        <img src={logo} alt="Patrocinador" class="logo-img" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .patrocinadores {
+    /* Un negro aún más oscuro que el fondo general para crear un corte visual elegante */
+    background-color: #050505; 
+    padding: 50px 0;
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h2 {
+    font-family: var(--fuente-textos);
+    color: #666666; /* Gris sutil para no robar protagonismo */
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+  }
+
+  .carrusel-contenedor {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    /* Efecto pro: Difumina los bordes izquierdo y derecho para que los logos se desvanezcan */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .cinta-movil {
+    display: flex;
+    gap: 80px; /* Separación entre cada logo */
+    width: max-content;
+    align-items: center;
+    /* La animación dura 20 segundos. "linear" evita que frene o acelere */
+    animation: scroll-infinito 20s linear infinite;
+  }
+
+  /* Interacción: Si el usuario pasa el cursor/dedo, la cinta se pausa */
+  .cinta-movil:hover {
+    animation-play-state: paused;
+  }
+
+  .logo-img {
+    height: 110px;
+    object-fit: contain;
+    /* Estado base: monocromático y un poco transparente */
+    filter: grayscale(100%) opacity(0.4);
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+
+  /* Estado Hover: El logo recobra su color, su opacidad y brilla */
+  .logo-img:hover {
+    filter: grayscale(0%) opacity(1) drop-shadow(0 0 15px rgba(57, 255, 20, 0.3));
+    transform: scale(1.05);
+  }
+
+  /* Matemáticas de la animación */
+  @keyframes scroll-infinito {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      /* Se desplaza exactamente la mitad del contenedor (una lista completa de logos) */
+      transform: translateX(calc(-50% - 40px)); 
+    }
+  }
+
+  /* Responsivo para celulares */
+  @media (max-width: 600px) {
+    .logo-img {
+      height: 100px;
+    }
+    .cinta-movil {
+      gap: 50px;
+    }
+    .patrocinadores {
+      padding: 30px 0;
+    }
+  }
+</style>

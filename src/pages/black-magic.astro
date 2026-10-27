@@ -1,0 +1,82 @@
+
+
+
+---
+// Aquí importamos tu nueva pieza de Lego
+import Hero from '../components/Hero.astro';
+import Patrocinadores from '../components/Patrocinadores.astro';
+import Detalles from '../components/Detalles.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Bardas from '../components/Bardas.astro';
+import Premios from '../components/Premios.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+import Calendario from '../components/Calendario.astro';
+import Participantes from '../components/Participantes.astro';
+import Avances from '../components/Avances.astro';
+import GaleriaFinal from '../components/GaleriaFinal.astro';
+import TikTokVideo from '../components/TikTokVideo.astro';
+import Premios2 from '../components/Premios2.astro';
+---
+
+<html lang="es">
+	<head> 
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Convocatoria | México Se Pinta</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<main>
+			<!-- Aquí llamamos al componente para que se renderice -->
+			<Hero />
+			<Patrocinadores />
+			<Detalles />
+			<ComoFunciona />
+			<Calendario />
+			<Participantes />
+			<GaleriaFinal />
+			<Premios2 /> 
+			<TikTokVideo />
+			<Avances/>
+			<Bardas />
+			<Premios />
+			<Cta />
+			<Footer />
+
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--color-fondo: #121212; 
+		--color-verde-voller: #39FF14; 
+		--color-texto: #FFFFFF; 
+		
+		--fuente-titulos: 'Bebas Neue', sans-serif;
+		--fuente-textos: 'Montserrat', sans-serif;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	body {
+		background-color: var(--color-fondo);
+		color: var(--color-texto);
+		font-family: var(--fuente-textos);
+		line-height: 1.6;
+	}
+
+	h1, h2, h3 {
+		font-family: var(--fuente-titulos);
+		letter-spacing: 2px; 
+	}
+</style>

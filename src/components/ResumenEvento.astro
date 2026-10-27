@@ -1,0 +1,231 @@
+
+---
+// src/components/ResumenEvento.astro
+
+// Aquí pones las rutas de las fotos reales del día del evento
+const fotos = [
+  '/boxf1.jfif',
+  '/paredgym1.jfif',
+  '/paredgym2.jfif',
+  '/paredgym3.jfif',
+  '/paredgym4.jfif',
+  '/paredgym5.jfif',
+  '/gymb1.jfif',
+  '/pab1.jfif',
+  '/pab2.jfif',
+  '/pab3.jfif',
+  '/pab4.jfif',
+  '/pab5.jfif',
+  '/pab6.jfif',
+  '/pab7.jfif',
+  '/pab8.jfif'
+
+];
+
+// Aquí pones los videos del evento (ej. la final, la premiación)
+const videos = [
+  { src: '/videogym1.mp4', titulo: 'Murales del gym' },
+  { src: '/ringgym1.mp4', titulo: 'Cuadrilátero' },
+  { src: '/ringgym2.mp4', titulo: 'En el ring' },
+  { src: '/pinturasgymm.mp4', titulo: 'Patrocinador' },
+  { src: '/pesasgym1.mp4', titulo: 'Instalaciones' },
+  { src: '/mural2.mp4', titulo: 'Mural' }
+
+];
+---
+
+<section class="seccion-resumen" id="memoria-evento">
+  <div class="contenedor">
+    <h2>LA GLORIA DEL <span class="texto-rojo">CAMPEÓN</span></h2>
+    <p>Revive los mejores momentos y el arte urbano que quedó plasmado en la historia del torneo.</p>
+
+    <!-- Botones para cambiar entre Fotos y Videos -->
+    <div class="controles-pestanas">
+      <button class="btn-pestana activo" id="btn-fotos" data-target="galeria-fotos">📸 Fotos del Evento</button>
+      <button class="btn-pestana" id="btn-videos" data-target="galeria-videos">🎬 Videos Oficiales</button>
+    </div>
+
+    <!-- Contenedor de FOTOS (Visible por defecto) -->
+    <div class="contenido-pestana activo" id="galeria-fotos">
+      <div class="grid-fotos">
+        {fotos.map((foto) => (
+          <div class="item-foto">
+            <img src={foto} alt="Momento del evento" loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contenedor de VIDEOS (Oculto por defecto) -->
+    <div class="contenido-pestana" id="galeria-videos">
+      <div class="grid-videos-evento">
+        {videos.map((video) => (
+          <div class="item-video">
+            <video controls preload="metadata" class="reproductor-resumen">
+              <source src={video.src} type="video/mp4" />
+            </video>
+            <h4 class="titulo-video-resumen">{video.titulo}</h4>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Lógica para cambiar entre pestañas
+  const botones = document.querySelectorAll('.btn-pestana');
+  const contenidos = document.querySelectorAll('.contenido-pestana');
+
+  botones.forEach(boton => {
+    boton.addEventListener('click', () => {
+      // 1. Quitar la clase 'activo' de todos los botones y contenidos
+      botones.forEach(b => b.classList.remove('activo'));
+      contenidos.forEach(c => c.classList.remove('activo'));
+
+      // 2. Agregar la clase 'activo' al botón clickeado
+      boton.classList.add('activo');
+
+      // 3. Mostrar el contenido correspondiente usando el data-target
+      const targetId = boton.getAttribute('data-target');
+      if (targetId) {
+        document.getElementById(targetId)!.classList.add('activo');
+      }
+    });
+  });
+</script>
+
+<style>
+  .seccion-resumen {
+    background-color: #080808;
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 5px solid #d32f2f;
+  }
+
+  .contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 900;
+  }
+
+  .texto-rojo {
+    color: #d32f2f;
+  }
+
+  p {
+    color: #aaaaaa;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+
+  /* Estilos de los Botones (Pestañas) */
+  .controles-pestanas {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .btn-pestana {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #333;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-pestana:hover {
+    border-color: #d32f2f;
+  }
+
+  .btn-pestana.activo {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+    color: #ffffff;
+  }
+
+  /* Contenedores (Ocultar/Mostrar) */
+  .contenido-pestana {
+    display: none; /* Oculto por defecto */
+    animation: fadeIn 0.5s ease;
+  }
+
+  .contenido-pestana.activo {
+    display: block; /* Se muestra si tiene la clase activo */
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Grid de Fotos */
+  .grid-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .item-foto img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid #222;
+    transition: transform 0.3s ease;
+  }
+
+  .item-foto img:hover {
+    transform: scale(1.05);
+    border-color: #d32f2f;
+  }
+
+  /* Grid de Videos */
+  .grid-videos-evento {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+    justify-content: center;
+  }
+
+  .item-video {
+    background-color: #111;
+    border: 2px solid #222;
+    border-radius: 4px;
+    padding: 10px;
+  }
+
+  .reproductor-resumen {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: #000;
+  }
+
+  .titulo-video-resumen {
+    color: #fff;
+    margin: 15px 0 5px 0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .grid-videos-evento { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,163 @@
+
+
+---
+// Definimos los lugares de la competencia para la iteración dinámica
+const podio = [
+  { puesto: "1er Lugar", categoria: "Campeón del Proyecto" },
+  { puesto: "2do Lugar", categoria: "Subcampeón" },
+  { puesto: "3er Lugar", categoria: "Mención de Honor" }
+];
+---
+
+<section class="premios-contenedor" id="premios">
+  <div class="encabezado-premios">
+    <h2 class="titulo-seccion">Premios y Ganadores 🏆</h2>
+    <p class="subtitulo">La jornada de evaluación está en marcha. Muy pronto descubrirás a los artistas ganadores y los premios especiales.</p>
+  </div>
+
+  {/* Tarjetas del Podio en Modo Misterio */}
+  <div class="premios-grid">
+    {podio.map((lugar) => (
+      <div class="tarjeta-premio-misterio">
+        <div class="icono-misterio">?</div>
+        <h3>{lugar.puesto}</h3>
+        <h4>{lugar.categoria}</h4>
+        <div class="etiqueta-proximamente">Por revelar</div>
+      </div>
+    ))}
+  </div>
+
+  {/* Mención especial del concurso de los alumnos */}
+  <div class="alumnos-banner">
+    <div class="alumnos-contenido">
+      <h3>🎨 Concurso: Comunidad, Arte y Difusión</h3>
+      <p>En este certamen especial, los <strong>3 mejores diseños</strong>serán los grandes ganadores. En este momento, nuestro panel de jueces se encuentra deliberando y tomando la difícil decisión para elegir las obras que serán plasmadas de forma permanente por nuestros artistas.</p>
+      <span class="badge-espera">⏳ Evaluando diseños</span>
+    </div>
+  </div>
+
+<style>
+  .premios-contenedor {
+    padding: 80px 20px;
+    background-color: transparent;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .encabezado-premios {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .titulo-seccion {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .subtitulo {
+    color: #cccccc;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .premios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+
+  /* Estilo de tarjeta misteriosa con animación de resplandor */
+  .tarjeta-premio-misterio {
+    background-color: #111111;
+    border: 1px dashed #ffd700; /* Borde punteado dorado que indica que falta algo */
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    animation: pulsoGlow 3s infinite ease-in-out; /* Animación de pulso */
+    transition: transform 0.3s ease;
+  }
+
+  .tarjeta-premio-misterio:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Animación para que las tarjetas brillen suavemente */
+  @keyframes pulsoGlow {
+    0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.1); }
+    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.3); border-color: #ffea70; }
+    100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.1); }
+  }
+
+  .icono-misterio {
+    font-size: 3.5rem;
+    color: #ffd700;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-family: monospace;
+  }
+
+  .tarjeta-premio-misterio h3 {
+    color: #ffffff;
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+  }
+
+  .tarjeta-premio-misterio h4 {
+    color: #888888;
+    margin: 0 0 20px 0;
+    font-size: 1rem;
+    font-weight: normal;
+  }
+
+  .etiqueta-proximamente {
+    display: inline-block;
+    background-color: rgba(255, 215, 0, 0.1);
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Banner de los alumnos al final */
+  .alumnos-banner {
+    background-color: #161616;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  }
+
+  .alumnos-contenido h3 {
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+  }
+
+  .alumnos-contenido p {
+    color: #aaaaaa;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .badge-espera {
+    display: inline-block;
+    background-color: #222;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border: 1px solid #333;
+  }
+</style>

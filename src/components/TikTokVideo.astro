@@ -1,0 +1,67 @@
+
+
+---
+// No necesitamos variables aquí, TikTok hace la magia directo en el HTML
+---
+
+<section class="tiktok-contenedor" id="tiktok-evento">
+  <div class="encabezado-tiktok">
+    <h2 class="titulo-seccion">El Evento en TikTok 📱</h2>
+    <p class="subtitulo">Revive la energía y los mejores momentos directamente desde nuestra comunidad.</p>
+  </div>
+
+  <div class="tiktok-wrapper">
+    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@xlivemedios/video/7648816070576360724" data-video-id="7648816070576360724" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@xlivemedios" href="https://www.tiktok.com/@xlivemedios?refer=embed">@xlivemedios</a> <p>Mural ( Comunidad, Arte y Difusión) 2026. Escuela Primaria Dr.  Jose Eleuterio González. México se pinta con Voller. </p> <a target="_blank" title="♬ sonido original - Pabloa10j" href="https://www.tiktok.com/music/sonido-original-7414543226144541446?refer=embed">♬ sonido original - Pabloa10j</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+    
+    </div>
+</section>
+
+<style>
+  .tiktok-contenedor {
+    padding: 60px 20px;
+    background-color: transparent;
+  }
+
+  .encabezado-tiktok {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .titulo-seccion {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .subtitulo {
+    color: #cccccc;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Contenedor flexible para centrar el video y darle estilo de tarjeta */
+  .tiktok-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 340px; /* Ancho ideal para formato vertical de celular */
+    border-radius: 12px;
+    overflow: hidden; /* Corta cualquier borde feo del iframe de TikTok */
+    border: 2px solid #333;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .tiktok-wrapper:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700; /* Efecto dorado al pasar el mouse */
+  }
+
+  /* Aseguramos que el script de TikTok no rompa nuestra cuadrícula */
+  .tiktok-wrapper blockquote {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+</style>
