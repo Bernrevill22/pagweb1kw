@@ -1,43 +1,64 @@
-# Astro Starter Kit: Minimal
+# 🎨 Arte y Difusión — Portafolio de Eventos
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio web de la comunidad **Arte y Difusión** (1KW) que presenta sus proyectos y eventos: murales escolares, eventos de boxeo y colaboraciones.
+
+## ✨ Contenido del sitio
+
+- **Nuestros Proyectos:** lista de eventos con su estado:
+  - **COMUNIDAD ARTE Y DIFUSIÓN — Murales Escolares, México se pinta** (Terminado)
+  - **CHINTOLOLO 2026 — Evento de boxeo** (Terminado)
+  - **COLABORACIONES**
+- Secciones de galería, participantes, patrocinadores, premios, calendario y videos de entrenamientos.
+- Integración con videos de TikTok.
+
+## 🛠️ Tecnologías
+
+- **Framework:** Astro 6.3.7
+- **Lenguaje:** Astro / HTML / CSS / JavaScript
+- **Node.js:** 22.12.0 o superior
+- Sin dependencias adicionales.
+
+## 📋 Requisitos
+
+- Node.js 22.12.0 o superior
+- npm
+
+## 🚀 Instalación y ejecución
+
+```bash
+# Clona el repositorio
+git clone https://github.com/Bernrevill22/pagweb1kw.git
+cd pagweb1kw
+
+# Instala las dependencias
+npm install
+
+# Servidor de desarrollo (http://localhost:4321)
+npm run dev
+
+# Compila el sitio para producción (salida en ./dist/)
+npm run build
+
+# Previsualiza la versión compilada
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 📁 Estructura del proyecto
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
+```
+├── public/            # Imágenes de portada y recursos
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/    # Hero, HeroCampeon, Avances, Bardas, Calendario,
+│   │                  # GaleriaCollage, Participantes, Patrocinadores,
+│   │                  # Premios, TikTokVideo, VideoPrincipal, Footer, etc.
+│   ├── layouts/       # Layout.astro
+│   └── pages/         # index, black-magic, campeon-chintolo, colaboraciones
+├── astro.config.mjs
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 👤 Autor
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+**Bernardo Hernández Bernal** — Ingeniero en Sistemas Computacionales
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- GitHub: https://github.com/Bernrevill22
